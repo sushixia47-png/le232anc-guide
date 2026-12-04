@@ -40,19 +40,9 @@
       margin: 0 auto;
       padding: 16px 16px 32px;
     }
-    header.hero {
-      padding: 8px 4px 14px;
-    }
-    header.hero h1 {
-      margin: 0 0 4px;
-      font-size: 1.35rem;
-      letter-spacing: 0.02em;
-    }
-    header.hero p.sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    header.hero { padding: 8px 4px 14px; }
+    header.hero h1 { margin: 0 0 4px; font-size: 1.35rem; letter-spacing: 0.02em; }
+    header.hero p.sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
     .banner {
       background: var(--warn-bg);
       color: var(--warn);
@@ -62,10 +52,7 @@
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
-    .banner.ok {
-      background: var(--good-bg);
-      color: var(--good);
-    }
+    .banner.ok { background: var(--good-bg); color: var(--good); }
     .banner strong { display: block; margin-bottom: 2px; }
     .card {
       background: var(--card);
@@ -74,10 +61,7 @@
       padding: 14px;
       margin-bottom: 14px;
     }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 1.02rem;
-    }
+    .card h2 { margin: 0 0 10px; font-size: 1.02rem; }
     .status-row {
       display: flex;
       justify-content: space-between;
@@ -92,11 +76,7 @@
     .status-row .v.good { color: var(--good); }
     .status-row .v.bad { color: var(--bad); }
     .status-row .v.muted { color: var(--muted); font-weight: 500; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     button.ctl {
       appearance: none;
       border: 0;
@@ -118,30 +98,13 @@
       transform: none;
     }
     button.ctl.wide { grid-column: 1 / -1; }
-    button.ctl.secondary {
-      background: #e8f3f1;
-      color: var(--accent);
-    }
-    button.ctl.secondary:disabled {
-      background: var(--disabled-bg);
-      color: var(--disabled-ink);
-    }
-    button.refresh {
-      width: 100%;
-      margin-top: 8px;
-    }
-    .hint {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
+    button.ctl.secondary { background: #e8f3f1; color: var(--accent); }
+    button.ctl.secondary:disabled { background: var(--disabled-bg); color: var(--disabled-ink); }
+    button.refresh { width: 100%; margin-top: 8px; }
+    .hint { margin: 8px 0 0; color: var(--muted); font-size: 0.84rem; }
     .guide-block { margin-bottom: 14px; }
     .guide-block:last-child { margin-bottom: 0; }
-    .guide-block h3 {
-      margin: 0 0 6px;
-      font-size: 0.95rem;
-      color: var(--accent);
-    }
+    .guide-block h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--accent); }
     .pair {
       display: flex;
       justify-content: space-between;
@@ -153,11 +116,56 @@
     .pair:last-child { border-bottom: 0; }
     .pair .act { color: var(--ink); flex: 0 0 38%; }
     .pair .how { color: var(--muted); text-align: right; flex: 1; }
-    footer {
-      padding: 8px 4px 20px;
-      color: var(--muted);
-      font-size: 0.84rem;
+    @media (max-width: 420px) {
+      .pair { flex-direction: column; gap: 2px; padding: 8px 0; }
+      .pair .act { flex: none; font-weight: 600; }
+      .pair .how { text-align: left; }
     }
+    button.rec-anc {
+      appearance: none;
+      width: 100%;
+      min-height: 96px;
+      border: 0;
+      border-radius: 16px;
+      padding: 16px 12px;
+      font: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    button.rec-anc .rec-kicker { display: block; font-size: 0.8rem; opacity: 0.85; margin-bottom: 4px; }
+    button.rec-anc .rec-now { display: block; font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
+    button.rec-anc .rec-sub { display: block; font-size: 0.88rem; margin-top: 6px; opacity: 0.92; }
+    button.rec-anc.mode-off { background: #e8edf2; color: #334155; }
+    button.rec-anc.mode-anc { background: #0f766e; color: #fff; }
+    button.rec-anc.mode-trans { background: #0369a1; color: #fff; }
+    button.rec-anc:active { transform: scale(0.99); }
+    button.rec-game {
+      appearance: none;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.rec-game.is-music { background: #e8f3f1; color: #0f766e; }
+    button.rec-game.is-game { background: #c2410c; color: #fff; }
+    button.rec-reset {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    footer { padding: 8px 4px 20px; color: var(--muted); font-size: 0.84rem; }
     footer p { margin: 0 0 6px; }
     .quit-wrap { display: none; margin-top: 8px; }
     .quit-wrap.show { display: block; }
@@ -238,9 +246,9 @@
 
       <div class="guide-block">
         <h3>模式与助手</h3>
-        <div class="pair"><span class="act">ANC 降噪</span><span class="how">长按 1–3 秒左或右耳机触摸键，切换 ANC 模式</span></div>
-        <div class="pair"><span class="act">音乐/游戏模式</span><span class="how">四击右耳机，在音乐/游戏模式间切换</span></div>
-        <div class="pair"><span class="act">语音助手</span><span class="how">四击左耳机（L）</span></div>
+        <div class="pair"><span class="act">ANC 降噪</span><span class="how">长按左或右耳机 1–3 秒，在 降噪开启 → 通透模式 → 降噪关闭 之间循环。提示音是滴声不是语音：滴一声＝降噪开启，滴第二声＝通透模式，滴第三声＝降噪关闭</span></div>
+        <div class="pair"><span class="act">游戏模式</span><span class="how">长按右耳机 2 秒进入游戏模式，再长按 2 秒回到音乐模式；连上默认是音乐模式</span></div>
+        <div class="pair"><span class="act">语音助手</span><span class="how">四击左耳机（L）（说明书）</span></div>
       </div>
 
       <div class="guide-block">
@@ -249,6 +257,19 @@
         <div class="pair"><span class="act">关机</span><span class="how">放回仓关盖，或未连接时长按 3–5 秒</span></div>
         <div class="pair"><span class="act">恢复出厂</span><span class="how">开机未配对时连续单击功能键 7 次</span></div>
       </div>
+      <p class="hint">以上降噪/游戏模式按客服说明，页面不能直接切换。</p>
+    </section>
+
+    <section class="card">
+      <h2>降噪 / 游戏模式记录</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:10px">在耳机上长按后顺手点一下记录，页面只记录不控制耳机。以上降噪/游戏模式按客服说明，页面不能直接切换。</p>
+      <button type="button" class="rec-anc mode-off" id="btn-anc-log" aria-live="polite">
+        <span class="rec-kicker">降噪模式记录 · 点此切换记录</span>
+        <span class="rec-now" id="anc-now">降噪关闭</span>
+        <span class="rec-sub" id="anc-sub">默认</span>
+      </button>
+      <button type="button" class="rec-game is-music" id="btn-game-log">游戏模式：音乐模式（默认）</button>
+      <button type="button" class="rec-reset" id="btn-mode-reset">重置记录（回到默认）</button>
     </section>
 
     <footer>
@@ -373,6 +394,70 @@
         refreshStatus();
         setInterval(refreshStatus, 12000);
       }
+
+      var STORE_KEY = "le232anc-mode-log-v1";
+      var ancBtn = document.getElementById("btn-anc-log");
+      var ancNow = document.getElementById("anc-now");
+      var ancSub = document.getElementById("anc-sub");
+      var gameBtn = document.getElementById("btn-game-log");
+      var state = { anc: 0, ancFromCycle: false, game: "music" };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return;
+          var saved = JSON.parse(raw);
+          if (saved && (saved.anc === 0 || saved.anc === 1 || saved.anc === 2)) state.anc = saved.anc;
+          state.ancFromCycle = !!saved.ancFromCycle;
+          if (saved && (saved.game === "music" || saved.game === "game")) state.game = saved.game;
+        } catch (e) {}
+      }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function renderModes() {
+        var cls = "rec-anc mode-off";
+        var title = "降噪关闭";
+        var sub = state.ancFromCycle ? "滴三声" : "默认";
+        if (state.anc === 1) {
+          cls = "rec-anc mode-anc";
+          title = "降噪开启";
+          sub = "滴一声";
+        } else if (state.anc === 2) {
+          cls = "rec-anc mode-trans";
+          title = "通透模式";
+          sub = "滴两声";
+        }
+        ancBtn.className = cls;
+        ancNow.textContent = title;
+        ancSub.textContent = sub;
+        if (state.game === "game") {
+          gameBtn.className = "rec-game is-game";
+          gameBtn.textContent = "游戏模式：开";
+        } else {
+          gameBtn.className = "rec-game is-music";
+          gameBtn.textContent = "游戏模式：音乐模式（默认）";
+        }
+      }
+
+      loadState();
+      renderModes();
+      ancBtn.addEventListener("click", function () {
+        state.anc = (state.anc + 1) % 3;
+        state.ancFromCycle = (state.anc === 0);
+        saveState();
+        renderModes();
+      });
+      gameBtn.addEventListener("click", function () {
+        state.game = (state.game === "game") ? "music" : "game";
+        saveState();
+        renderModes();
+      });
+      document.getElementById("btn-mode-reset").addEventListener("click", function () {
+        state = { anc: 0, ancFromCycle: false, game: "music" };
+        saveState();
+        renderModes();
+      });
     })();
   </script>
 </body>
